@@ -1,0 +1,628 @@
+<think>
+</think>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
+<title>Untuk Kamu 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  background:url('https://images.unsplash.com/photo-1517511620798-cec17d428bc0') center/cover fixed;
+  color:white;
+  position:fixed;
+  width:100%;
+  touch-action:pan-y;
+}
+
+/* ===== CONFIG BUTTON ===== */
+.config-btn{
+  position:fixed;
+  top:15px;
+  left:15px;
+  background:rgba(100,100,100,0.3);
+  border:1px solid rgba(255,255,255,0.3);
+  color:white;
+  padding:8px 15px;
+  border-radius:20px;
+  font-size:0.85rem;
+  cursor:pointer;
+  z-index:10;
+  backdrop-filter:blur(10px);
+  transition:.3s;
+}
+
+.config-btn:hover{
+  background:rgba(100,100,100,0.5);
+}
+
+/* ===== ADMIN BUTTON ===== */
+.admin-btn{
+  position:fixed;
+  top:15px;
+  right:15px;
+  background:rgba(255,122,162,0.3);
+  border:1px solid rgba(255,255,255,0.3);
+  color:white;
+  padding:8px 15px;
+  border-radius:20px;
+  font-size:0.85rem;
+  cursor:pointer;
+  z-index:10;
+  backdrop-filter:blur(10px);
+  transition:.3s;
+}
+
+.admin-btn:hover{
+  background:rgba(255,122,162,0.5);
+}
+
+/* ===== LOADING SCREEN ===== */
+.loading{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  text-align:center;
+  padding:20px;
+}
+
+.loading h1{
+  font-size:clamp(1.5rem, 5vw, 2rem);
+  margin-bottom:10px;
+}
+
+.loading p{
+  opacity:.85;
+  margin-bottom:25px;
+  font-size:clamp(0.9rem, 3vw, 1rem);
+}
+
+.start-btn{
+  padding:clamp(12px, 3vw, 14px) clamp(30px, 8vw, 38px);
+  border-radius:40px;
+  border:none;
+  background:#ff7aa2;
+  color:white;
+  font-size:clamp(1rem, 3.5vw, 1.1rem);
+  cursor:pointer;
+  transition:.3s;
+  min-height:48px;
+  min-width:120px;
+}
+
+.start-btn:active{transform:scale(0.95)}
+
+@media (hover: hover){
+  .start-btn:hover{transform:scale(1.1)}
+}
+
+/* ===== OVERLAY GELAP ===== */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.8));
+  z-index:1;
+}
+
+/* ===== STORY ===== */
+.progress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:clamp(3px, 1vw, 4px);
+  width:0%;
+  background:linear-gradient(90deg,#ff9abf,#ffd6e0);
+  box-shadow:0 0 12px #ff9abf;
+  transition:.6s;
+  z-index:3;
+}
+
+.story{
+  display:flex;
+  width:800%;
+  height:100vh;
+  height:100dvh;
+  transition:transform .9s cubic-bezier(.68,-0.6,.32,1.6);
+  position:relative;
+  z-index:2;
+}
+
+section{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:clamp(15px, 4vw, 25px);
+  text-align:center;
+}
+
+.box{
+  max-width:620px;
+  width:100%;
+  padding:0 10px;
+}
+
+.character{
+  width:clamp(80px, 20vw, 120px);
+  margin:0 auto clamp(10px, 3vw, 15px);
+  animation:float 3s ease-in-out infinite;
+}
+
+h1{
+  font-size:clamp(1.5rem, 5vw, 2rem);
+  margin-bottom:clamp(10px, 3vw, 15px);
+}
+
+p{
+  font-size:clamp(0.95rem, 3.5vw, 1.05rem);
+  line-height:1.8;
+  opacity:.95;
+  padding:0 10px;
+}
+
+.type{
+  border-right:2px solid #fff;
+  white-space:nowrap;
+  overflow:hidden;
+  display:inline-block;
+  max-width:100%;
+}
+
+.nav{
+  position:fixed;
+  bottom:clamp(15px, 4vw, 18px);
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:0 clamp(20px, 5vw, 30px);
+  z-index:3;
+}
+
+.arrow{
+  font-size:clamp(2rem, 6vw, 2.3rem);
+  cursor:pointer;
+  animation:bounce 1.5s infinite;
+  padding:10px;
+  min-width:48px;
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  user-select:none;
+}
+
+.arrow:active{
+  transform:scale(0.9);
+}
+
+.btn{
+  margin-top:clamp(20px, 5vw, 25px);
+  display:flex;
+  gap:clamp(10px, 3vw, 15px);
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+button{
+  padding:clamp(10px, 3vw, 12px) clamp(25px, 6vw, 30px);
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  font-size:clamp(0.9rem, 3vw, 1rem);
+  transition:.3s;
+  min-height:48px;
+  min-width:120px;
+}
+
+.yes{
+  background:#ff7aa2;
+  color:white;
+}
+
+.no{
+  background:transparent;
+  border:2px solid white;
+  color:white;
+}
+
+button:active{transform:scale(0.95)}
+
+@media (hover: hover){
+  button:hover{transform:scale(1.1)}
+}
+
+audio{display:none}
+
+/* Swipe indicator */
+.swipe-hint{
+  position:fixed;
+  bottom:80px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:0.85rem;
+  opacity:.6;
+  z-index:3;
+  animation:fade 2s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+@keyframes fade{
+  0%,100%{opacity:.3}
+  50%{opacity:.6}
+}
+
+/* Mobile Landscape */
+@media (max-height: 500px) and (orientation: landscape){
+  .character{
+    width:clamp(60px, 15vw, 80px);
+    margin-bottom:8px;
+  }
+  h1{font-size:clamp(1.2rem, 4vw, 1.5rem)}
+  p{font-size:clamp(0.85rem, 2.5vw, 0.95rem)}
+  .nav{bottom:10px}
+  .arrow{font-size:1.8rem}
+}
+
+/* Small devices */
+@media (max-width: 360px){
+  .loading h1{font-size:1.3rem}
+  h1{font-size:1.3rem}
+  p{font-size:0.9rem}
+}
+
+/* iOS safe area */
+@supports (padding: max(0px)){
+  body{
+    padding-left:env(safe-area-inset-left);
+    padding-right:env(safe-area-inset-right);
+  }
+  .nav{
+    padding-bottom:max(15px, env(safe-area-inset-bottom));
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CONFIG & ADMIN BUTTONS -->
+<button class="config-btn" id="configBtn" onclick="showConfig()">⚙️ Setup</button>
+<button class="admin-btn" id="adminBtn" onclick="showAdmin()">📊 Lihat Jawaban</button>
+
+<!-- LOADING -->
+<div class="loading" id="loading">
+  <h1>Hai Kamu 🤍</h1>
+  <p>Tekan tombolnya ya…</p>
+  <button class="start-btn" onclick="startStory()">Start</button>
+</div>
+
+<!-- AUDIO BACKGROUND -->
+<audio id="bgMusic" loop>
+  <source src="audio/romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay"></div>
+<div class="progress" id="progress"></div>
+
+<div class="story" id="story">
+
+<section>
+  <div class="box">
+    <img class="character" src="https://feeldreams.github.io/bunga.gif" alt="flower">
+    <h1>Hai Kamu 🤍</h1>
+    <p class="type" data-text="Ada sesuatu yang sudah lama ingin kusampaikan..."></p>
+  </div>
+</section>
+
+<section>
+  <div class="box">
+    <img class="character" src="https://feeldreams.github.io/pusn.gif" alt="heart">
+    <h1>Awalnya</h1>
+    <p class="type" data-text="Kita bertemu tanpa rencana, tanpa ekspektasi."></p>
+  </div>
+</section>
+
+<section>
+  <div class="box">
+    <img class="character" src="https://feeldreams.github.io/pusn.gif" alt="heart">
+    <h1>Namun Berbeda</h1>
+    <p class="type" data-text="Entah kenapa, caramu berbicara terasa menenangkan."></p>
+  </div>
+</section>
+
+<section>
+  <div class="box">
+    <img class="character" src="https://feeldreams.github.io/g5.gif" alt="love">
+    <h1>Perlahan</h1>
+    <p class="type" data-text="Namamu mulai sering muncul di pikiranku."></p>
+  </div>
+</section>
+
+<section>
+  <div class="box">
+    <img class="character" src="https://feeldreams.github.io/bunga.gif" alt="flower">
+    <h1>Tanpa Sadar</h1>
+    <p class="type" data-text="Aku mulai peduli pada hal-hal kecil tentangmu."></p>
+  </div>
+</section>
+
+<section>
+  <div class="box">
+    <img class="character" src="https://feeldreams.github.io/g5.gif" alt="love">
+    <h1>Jujur</h1>
+    <p class="type" data-text="Aku nyaman. Aku peduli. Dan aku suka kamu."></p>
+  </div>
+</section>
+
+<section>
+  <div class="box">
+    <img class="character" src="https://feeldreams.github.io/bunga.gif" alt="flower">
+    <h1>Maukah Kamu?</h1>
+    <p class="type" data-text="Berjalan bersamaku, pelan tapi serius."></p>
+    <div class="btn">
+      <button class="yes" onclick="yes()">Aku Mau 🤍</button>
+      <button class="no" onclick="no()">Belum</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="box">
+    <img class="character" src="https://feeldreams.github.io/g5.gif" alt="love">
+    <h1>Terima Kasih</h1>
+    <p>Apapun jawabanmu, kamu tetap istimewa 🤍</p>
+  </div>
+</section>
+
+</div>
+
+<div class="nav">
+  <div class="arrow" onclick="prev()">❮</div>
+  <div class="arrow" onclick="next()">❯</div>
+</div>
+
+<div class="swipe-hint" id="swipeHint">👈 Swipe 👉</div>
+
+<script>
+let i=0;
+const total=8;
+const story=document.getElementById('story');
+const progress=document.getElementById('progress');
+const music=document.getElementById('bgMusic');
+const swipeHint=document.getElementById('swipeHint');
+
+// Config
+let SHEET_URL = localStorage.getItem('sheetUrl') || '';
+
+// Cek hash untuk tombol admin dan config
+if (window.location.hash !== '#creator') {
+  document.getElementById('configBtn').style.display = 'none';
+  document.getElementById('adminBtn').style.display = 'none';
+}
+
+// Touch/Swipe handling
+let touchStartX=0;
+let touchEndX=0;
+
+story.addEventListener('touchstart', e=>{
+  touchStartX=e.changedTouches[0].screenX;
+}, {passive:true});
+
+story.addEventListener('touchend', e=>{
+  touchEndX=e.changedTouches[0].screenX;
+  handleSwipe();
+}, {passive:true});
+
+function handleSwipe(){
+  const diff=touchStartX-touchEndX;
+  if(Math.abs(diff)>50){
+    if(diff>0){
+      next();
+    }else{
+      prev();
+    }
+  }
+}
+
+function startStory(){
+  document.getElementById('loading').style.display='none';
+  
+  music.volume=0.5;
+  const playPromise = music.play();  // Perbaikan: tambah operand untuk if statement
+  if (playPromise !== undefined) {  // Diperbaiki dari "if(playPromise!==){" yang syntax error
+    playPromise.catch(() => {
+      document.body.addEventListener('touchstart', () => {
+        music.play();
+      }, { once: true });
+    });
+  }
+  
+  update();
+  setTimeout(() => {
+    if (swipeHint) swipeHint.style.display = 'none';
+  }, 3000);
+}
+
+function update(){
+  story.style.transform=`translateX(-${i*100}vw)`;
+  progress.style.width=((i+1)/total)*100+'%';
+  typeText();
+  
+  if(swipeHint && i>0){
+    swipeHint.style.display='none';
+  }
+}
+
+function next(){
+  if(i<total-1){
+    i++;
+    update();
+  }
+}
+
+function prev(){
+  if(i>0){
+    i--;
+    update();
+  }
+}
+
+function typeText(){
+  const el=document.querySelectorAll('.type')[i];
+  if(!el) return;
+  el.textContent='';
+  el.style.whiteSpace='normal';
+  const text=el.dataset.text;
+  let idx=0;
+  const t=setInterval(()=>{
+    el.textContent+=text[idx];
+    idx++;
+    if(idx>=text.length){
+      clearInterval(t);
+      el.style.borderRight='none';
+    }
+  },45);
+}
+
+async function showConfig(){
+  const { value: url } = await Swal.fire({
+    title: '⚙️ Setup Google Sheets',
+    html: `
+      <div style="text-align:left; padding:10px;">
+        <p style="margin-bottom:15px; font-size:14px;">
+          <strong>Cara Setup (5 menit):</strong>
+        </p>
+        <ol style="font-size:13px; line-height:1.8; padding-left:20px;">
+          <li>Buka <a href="https://docs.google.com/spreadsheets" target="_blank" style="color:#ff7aa2;">Google Sheets</a></li>
+          <li>Buat spreadsheet baru</li>
+          <li>Isi baris pertama dengan: <code>Nama | Jawaban | Waktu</code></li>
+          <li>Klik <strong>Extensions → Apps Script</strong></li>
+          <li>Paste kode di bawah ini, lalu Save & Deploy</li>
+        </ol>
+        <textarea readonly style="width:100%; height:150px; margin:10px 0; padding:10px; font-size:11px; font-family:monospace; background:#f5f5f5; border:1px solid #ddd; border-radius:5px;">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([data.name, data.answer, data.time]);
+  return ContentService.createTextOutput(JSON.stringify({status: 'success'})).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = sheet.getDataRange().getValues();
+  return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+                <p style="font-size:13px; margin-top:10px;">
+                  Paste <strong>Deployment URL</strong> di bawah:
+                </p>
+                <input type="text" id="sheetInput" placeholder="https://script.google.com/macros/d/..." style="width:100%; padding:10px; margin:10px 0; border:1px solid #ddd; border-radius:5px;">
+              </div>
+            `,
+            input: 'text',
+            inputValue: SHEET_URL,
+            confirmButtonText: 'Save',
+            allowOutsideClick: false
+          });
+          
+          if (url) {
+            localStorage.setItem('sheetUrl', url);
+            SHEET_URL = url;
+            Swal.fire('✅ Tersimpan!', 'URL Google Sheets sudah disimpan.', 'success');
+          }
+        }
+        
+                async function showAdmin(){
+                  if (!SHEET_URL) {
+                    Swal.fire('❌ Belum Setup', 'Silakan setup Google Sheets terlebih dahulu.', 'error');
+                    return;
+                  }
+                  
+                  try {
+                    const response = await fetch(SHEET_URL);
+                    const data = await response.json();
+                    let html = '<table style="width:100%; border-collapse:collapse;"><tr><th style="border:1px solid #ddd; padding:8px;">Nama</th><th style="border:1px solid #ddd; padding:8px;">Jawaban</th><th style="border:1px solid #ddd; padding:8px;">Waktu</th></tr>';
+                    
+                    for (let row of data) {
+                      html += `<tr><td style="border:1px solid #ddd; padding:8px;">${row[0]}</td><td style="border:1px solid #ddd; padding:8px;">${row[1]}</td><td style="border:1px solid #ddd; padding:8px;">${row[2]}</td></tr>`;
+                    }
+                    html += '</table>';
+                    
+                    Swal.fire({
+                      title: '📊 Jawaban Terkumpul',
+                      html: html,
+                      didOpen: () => {
+                        document.querySelector('.swal2-html-container').style.maxHeight = '400px';
+                        document.querySelector('.swal2-html-container').style.overflowY = 'auto';
+                      }
+                    });
+                  } catch (e) {
+                    Swal.fire('❌ Error', 'Gagal mengambil data: ' + e.message, 'error');
+                  }
+                }
+        
+        function yes(){
+          Swal.fire('Terima Kasih 🤍', 'Aku janji akan menjaga perasaanmu', 'success').then(() => {
+            sendAnswer('Aku Mau 🤍');
+            setTimeout(() => { i++; update(); }, 500);
+          });
+        }
+        
+        function no(){
+          Swal.fire('Tidak Apa-Apa 🤍', 'Aku tetap menghargaimu', 'info').then(() => {
+            sendAnswer('Belum');
+            setTimeout(() => { i++; update(); }, 500);
+          });
+        }
+        
+        async function sendAnswer(answer){
+          if (!SHEET_URL) return;
+          
+          try {
+            await fetch(SHEET_URL, {
+              method: 'POST',
+              body: JSON.stringify({
+                name: 'Pengunjung',
+                answer: answer,
+                time: new Date().toLocaleString('id-ID')
+              })
+            });
+          } catch (e) {
+            console.log('Error sending answer:', e);
+          }
+        }
+        </script>
+        
+        </body>
+        </html>
